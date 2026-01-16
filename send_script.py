@@ -11,9 +11,10 @@ def send_file_to_blender(filepath, args, host='localhost', port=9876):
     with open(filepath, 'r') as f:
         code = f.read()
 
-    # Prepend arguments as a global variable
-    arg_injection = f"SCRIPT_ARGS = {json.dumps(args)}\n"
-    code = arg_injection + code
+    # Prepend arguments as global variables
+    injection = f"SCRIPT_ARGS = {json.dumps(args)}\n"
+    injection += f"WORKING_DIR = {json.dumps(os.getcwd())}\n"
+    code = injection + code
 
     payload = {
         "type": "execute_code",

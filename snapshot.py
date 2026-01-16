@@ -10,7 +10,9 @@ if 'SCRIPT_ARGS' in globals() and SCRIPT_ARGS:
         filename += ".png"
 
 # We save it in the current project directory for easy access
-output_path = os.path.join(os.getcwd(), filename)
+# Better to use the injected WORKING_DIR from send_script.py if available
+base_dir = WORKING_DIR if 'WORKING_DIR' in globals() else os.getcwd()
+output_path = os.path.join(base_dir, filename)
 
 # 2. Configure Render
 scene = bpy.context.scene
