@@ -74,3 +74,5 @@ python client.py execute_code '{"code": "import bpy; print(bpy.context.scene.nam
 - `create_polyhaven_scene.py`: Advanced example using Polyhaven assets.
 - `cycles_render.py`: Example script to perform a Cycles render from Python.
 - `offline_render.py`: Example of rendering without an active viewport.
+- `snapshot.py`: Takes a PNG capture from the active camera.
+- `send_script.py`: Local utility to send any script to an active Blender session.
