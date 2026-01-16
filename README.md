@@ -1,0 +1,42 @@
+# Blender AI - Remote Coding Example
+
+This repository demonstrates how to control Blender remotely using an external editor like VS Code or **Antigravity**. It leverages the [Blender MCP](https://github.com/ahujasid/blender-mcp) server to bridge the gap between your coding environment and Blender's Python API.
+
+## Getting Started
+
+### Installation
+
+When cloning this repository, ensure you include the submodules:
+
+```bash
+git clone --recursive https://github.com/your-username/blender_ai.git
+```
+
+If you have already cloned it without the submodules, run:
+```bash
+git submodule update --init --recursive
+```
+
+### Blender Setup
+
+To allow the editor to communicate with Blender, you must enable the MCP server within Blender:
+
+1.  **Open Blender.**
+2.  **Go to the Scripting Workspace** (or open a Text Editor window).
+3.  **Open `blender-mcp/addon.py`** from this repository inside Blender.
+4.  **Run the Script** (click "Run Script" or press `Alt+P`).
+    *   This starts the MCP server inside Blender's process.
+    *   Check the System Console (`Window > Toggle System Console` on Windows, or start Blender from terminal on macOS/Linux) to see the server status and port.
+
+## Workflow
+
+1.  **Start Blender** and run the `addon.py` server as described above.
+2.  **Open this project** in your editor (VS Code, Antigravity, etc.).
+3.  **Run scripts** (like `create_scene.py`) from your editor. The scripts will send commands to the running Blender instance via the MCP protocol.
+
+## Contents
+
+- `blender-mcp/`: Submodule containing the MCP server implementation.
+- `create_scene.py`: Example script to generate a basic scene.
+- `create_polyhaven_scene.py`: Advanced example using Polyhaven assets.
+- `viewport_render.py`: Capture renders directly from the active viewport.
