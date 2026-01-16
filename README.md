@@ -44,12 +44,21 @@ Run scripts directly using the Blender executable. On macOS, use:
 /Applications/Blender.app/Contents/MacOS/Blender -P cycles_render.py
 ```
 
-### Method 2: From your Editor (via MCP)
+### Method 2: From your Editor (via MCP - **Recommended**)
 
-If you have the MCP server running in Blender (see "Blender Setup"), you can send code from your editor. Some tools like **Antigravity** can do this automatically, or you can use the provided client:
+If you have the MCP server running in Blender (see "Blender Setup"), you can send your scripts directly to that active session using the provided runner. This is the best way to see the results immediately in the Blender 3D View.
 
 ```bash
-python client.py execute_code "import bpy; ... your code ..."
+# Send an entire script file to the active Blender session
+python send_script.py cycles_render.py
+```
+
+### Method 3: Direct Code Injection
+
+You can also send small snippets of code via the base client:
+
+```bash
+python client.py execute_code '{"code": "import bpy; print(bpy.context.scene.name)"}'
 ```
 
 ## Workflow
