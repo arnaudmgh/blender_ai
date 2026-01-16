@@ -51,6 +51,9 @@ If you have the MCP server running in Blender (see "Blender Setup"), you can sen
 ```bash
 # Send an entire script file to the active Blender session
 python send_script.py cycles_render.py
+
+# Send a script with arguments (e.g., custom filename for snapshot)
+python send_script.py snapshot.py my_render_name
 ```
 
 ### Method 3: Direct Code Injection

@@ -3,13 +3,17 @@ import json
 import sys
 import os
 
-def send_file_to_blender(filepath, host='localhost', port=9876):
+def send_file_to_blender(filepath, args, host='localhost', port=9876):
     if not os.path.exists(filepath):
         print(f"Error: File '{filepath}' not found.")
         return
 
     with open(filepath, 'r') as f:
         code = f.read()
+
+    # Prepend arguments as a global variable
+    arg_injection = f"SCRIPT_ARGS = {json.dumps(args)}\n"
+    code = arg_injection + code
 
     payload = {
         "type": "execute_code",
@@ -29,9 +33,13 @@ def send_file_to_blender(filepath, host='localhost', port=9876):
             if data:
                 response = json.loads(data.decode('utf-8'))
                 if response.get("status") == "success":
+                    # The response message is nested in the result dict
+                    res_obj = response.get("result", {})
+                    output = res_obj.get("result", "No output returned.")
                     print(f"Successfully sent '{filepath}' to Blender.")
-                    print("Output/Result:")
-                    print(response.get("result", {}).get("result", "No output returned."))
+                    if output.strip():
+                        print("Blender Output:")
+                        print(output)
                 else:
                     print(f"Blender Error: {response.get('message')}")
             else:
@@ -42,7 +50,9 @@ def send_file_to_blender(filepath, host='localhost', port=9876):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python send_script.py <script_path.py>")
+        print("Usage: python send_script.py <script_path.py> [arg1 arg2 ...]")
         sys.exit(1)
         
-    send_file_to_blender(sys.argv[1])
+    script_path = sys.argv[1]
+    script_args = sys.argv[2:]
+    send_file_to_blender(script_path, script_args)

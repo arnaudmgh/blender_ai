@@ -2,12 +2,15 @@ import bpy
 import os
 
 # 1. Define location
-# We save it in the current project directory for easy access
-output_path = os.path.join(os.path.dirname(bpy.data.filepath) if bpy.data.filepath else "/tmp", "snapshot.png")
+# Check if a filename was passed as an argument via send_script.py
+filename = "snapshot.png"
+if 'SCRIPT_ARGS' in globals() and SCRIPT_ARGS:
+    filename = SCRIPT_ARGS[0]
+    if not filename.endswith(".png"):
+        filename += ".png"
 
-# Use current directory if running via send_script.py (which doesn't set bpy.data.filepath)
-if not bpy.data.filepath:
-    output_path = os.path.join(os.getcwd(), "snapshot.png")
+# We save it in the current project directory for easy access
+output_path = os.path.join(os.getcwd(), filename)
 
 # 2. Configure Render
 scene = bpy.context.scene
