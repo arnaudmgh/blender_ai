@@ -78,4 +78,5 @@ python client.py execute_code '{"code": "import bpy; print(bpy.context.scene.nam
 - `cycles_render.py`: Example script to perform a Cycles render from Python.
 - `offline_render.py`: Example of rendering without an active viewport.
 - `snapshot.py`: Takes a PNG capture from the active camera.
+- `animate_camera.py`: Creates a 10s rotation animation and renders it as an MP4.
 - `send_script.py`: Local utility to send any script to an active Blender session.
