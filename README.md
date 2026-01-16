@@ -28,6 +28,30 @@ To allow the editor to communicate with Blender, you must enable the MCP server 
     *   This starts the MCP server inside Blender's process.
     *   Check the System Console (`Window > Toggle System Console` on Windows, or start Blender from terminal on macOS/Linux) to see the server status and port.
 
+## How to Run Scripts
+
+The Python scripts in this repository use the `bpy` module, which is **only available inside Blender**. You cannot run them using your standard system `python`.
+
+### Method 1: Blender Command Line (Fastest)
+
+Run scripts directly using the Blender executable. On macOS, use:
+
+```bash
+# Run in background (headless)
+/Applications/Blender.app/Contents/MacOS/Blender -b -P cycles_render.py
+
+# Run and open Blender GUI
+/Applications/Blender.app/Contents/MacOS/Blender -P cycles_render.py
+```
+
+### Method 2: From your Editor (via MCP)
+
+If you have the MCP server running in Blender (see "Blender Setup"), you can send code from your editor. Some tools like **Antigravity** can do this automatically, or you can use the provided client:
+
+```bash
+python client.py execute_code "import bpy; ... your code ..."
+```
+
 ## Workflow
 
 1.  **Start Blender** and run the `addon.py` server as described above.
