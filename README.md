@@ -39,4 +39,5 @@ To allow the editor to communicate with Blender, you must enable the MCP server 
 - `blender-mcp/`: Submodule containing the MCP server implementation.
 - `create_scene.py`: Example script to generate a basic scene.
 - `create_polyhaven_scene.py`: Advanced example using Polyhaven assets.
-- `viewport_render.py`: Capture renders directly from the active viewport.
+- `cycles_render.py`: Example script to perform a Cycles render from Python.
+- `offline_render.py`: Example of rendering without an active viewport.
